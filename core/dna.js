@@ -50,7 +50,7 @@ function validateDNA(dna) {
   const errs = [];
   if (!dna || dna.version !== 1) errs.push('version 必须为 1');
   if (!dna.seed) errs.push('缺少 seed');
-  for (const [k, v] of Object.entries(dna.genome || {})) if (typeof v !== 'number' || v < 0 || v > 1) errs.push(`genome.${k} 必须在 0..1`);
+  for (const [k, v] of Object.entries(dna.genome || {})) if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1) errs.push(`genome.${k} 必须在 0..1`);
   if (!Array.isArray(dna.skills) || !dna.skills.length) errs.push('skills 不能为空');
   return errs;
 }
