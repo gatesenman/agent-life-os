@@ -54,6 +54,8 @@ function placeEffects(places) {
 }
 // 作息：按世界小时与年龄决定此刻所在地点类型
 function scheduleType(hour, age, p) {
+  // 白天生病时去医院；原先只有劳动年龄会走这条路径，儿童和老人会继续上学或去公园。
+  if (p && p.sick && hour >= 8 && hour < 20) return 'hospital';
   if (age < 6) return 'home';
   if (age < 18) return hour >= 8 && hour < 16 ? 'school' : hour >= 16 && hour < 19 ? 'park' : 'home';
   if (age >= 68) return hour >= 9 && hour < 11 ? 'park' : hour >= 15 && hour < 17 ? (p.belief === 'tradition' ? 'culture' : 'park') : 'home';
