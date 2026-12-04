@@ -37,7 +37,10 @@ function checkInvariants(engine, prev) {
   if (p.balance < -0.005) v.push(['L2', `余额为负 ${p.balance}`]);
   for (const t of p.ledger) {
     if (!['fund', 'earn', 'spend'].includes(t.type)) v.push(['L2', `未知流水类型 ${t.type}`]);
+    if (!Number.isFinite(t.amount)) v.push(['L2', `流水金额非有限数：${t.memo}`]);
     if (t.type === 'spend' && !t.approval) v.push(['L2', `支出缺少批准记录：${t.memo}`]);
+    if (t.type === 'spend' && t.amount >= 0) v.push(['L2', `支出金额应为负数：${t.memo}`]);
+    if (t.type === 'fund' && t.amount < 0) v.push(['L2', `注资金额不能为负：${t.memo}`]);
     if (t.type === 'earn' && t.amount <= 0) v.push(['L2', '收入必须为正']);
   }
   const tl = engine.timeline;

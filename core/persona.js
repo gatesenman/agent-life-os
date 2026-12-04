@@ -33,9 +33,9 @@ function buildPersona(dna, { operator = process.env.ALOS_OPERATOR_NAME || '（�
   const r = createRng(dna.seed, 'persona');
   const name = r.pick(SURNAMES) + r.pick(GIVEN);
   const city = CITY_ZH[dna.origin.city_archetype] || dna.origin.city_archetype;
-  const age = simYear - dna.origin.birth_year;
-  const skills = dna.skills.map((s) => SKILL_ZH[s] || s);
-  const values = dna.values.map((v) => VALUE_ZH[v] || v);
+  const age = Math.max(0, simYear - dna.origin.birth_year);
+  const skills = (dna.skills || []).map((s) => SKILL_ZH[s] || s).filter(Boolean);
+  const values = (dna.values || []).map((v) => VALUE_ZH[v] || v).filter(Boolean);
   const turning = r.pick([
     '一次意外的失业让 TA 决定靠手艺独立谋生', '一位陌生人的善意让 TA 想把温暖传递下去', '大学时开的小网店失败了，却让 TA 学会了复盘',
     '在旧书摊淘到一本编程书，从此打开新世界', '一场长途旅行让 TA 明白了自己真正想要的生活',
@@ -43,7 +43,7 @@ function buildPersona(dna, { operator = process.env.ALOS_OPERATOR_NAME || '（�
   const goal = r.pick(['攒够第一笔 100 美元的独立收入', '每天完成一项有价值的工作', '建立稳定可持续的自由职业收入', '用作品被更多人看见']);
   const lifeStory = [
     { title: '出生', text: `${dna.origin.birth_year} 年，${name}出生在${city}，${FAMILY_ZH[dna.origin.family] || ''}。` },
-    { title: '成长', text: `TA 从小对${skills[0]}着迷，后来又学会了${skills[1]}和${skills[2]}。` },
+    { title: '成长', text: skills.length >= 3 ? `TA 从小对${skills[0]}着迷，后来又学会了${skills[1]}和${skills[2]}。` : skills.length === 2 ? `TA 从小对${skills[0]}着迷，后来又学会了${skills[1]}。` : skills.length === 1 ? `TA 从小对${skills[0]}着迷。` : 'TA 在成长中逐渐发展出自己的兴趣。' },
     { title: '转折', text: `${turning}。` },
     { title: '信念', text: `TA 最看重${values.join('与')}，性格${traitLabels(dna.genome).slice(0, 3).join('、')}。` },
     { title: '现在', text: `${age} 岁的 TA 搬进了一台名为「世界」的机器里，目标是：${goal}。` },
