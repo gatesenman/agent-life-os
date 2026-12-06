@@ -35,9 +35,9 @@ npm run build
 ```
 
 - [概覽](docs/screenshot-overview.png)
-- [`設計文檔.md`](設計文檔.md)
-- [`docs/reviews/04-產品經理深度優化.md`](docs/reviews/04-產品經理深度優化.md)
-- [設計文檔](設計文檔.md)
+- [`設計文檔.md`](设计文档.md)
+- [`docs/reviews/04-產品經理深度優化.md`](docs/reviews/04-产品经理深度优化.md)
+- [設計文檔](设计文档.md)
 
 歡迎通過 Issue 和 Pull Request 參與，詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。安全問題請按 [SECURITY.md](SECURITY.md) 私下報告。參與時請遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
